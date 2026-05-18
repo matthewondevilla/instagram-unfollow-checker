@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Unfollow Checker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container py-5" style="max-width: 860px;">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+      <div class="ig-logo mb-1"><i class="bi bi-instagram"></i> Unfollow Checker</div>
+      <p class="text-secondary mb-0">Find out who isn't following you back on Instagram</p>
+    </div>
+
+    <!-- Instructions -->
+    <div class="card bg-dark border-secondary rounded-4 mb-4 p-4">
+      <div class="fw-semibold mb-3 text-light">
+        <i class="bi bi-info-circle text-info me-2"></i>How to export your Instagram data
+      </div>
+      <div class="d-flex flex-column gap-2 text-secondary" style="font-size: 0.9rem;">
+        <div class="d-flex align-items-start gap-3">
+          <span class="step-badge">1</span>
+          <span>Go to <strong class="text-light">Instagram → Settings → Account Centre → Your information and permissions → Download your information</strong></span>
+        </div>
+        <div class="d-flex align-items-start gap-3">
+          <span class="step-badge">2</span>
+          <span>Select <strong class="text-light">Download or transfer information</strong>, choose <strong class="text-light">JSON format</strong></span>
+        </div>
+        <div class="d-flex align-items-start gap-3">
+          <span class="step-badge">3</span>
+          <span>Download and extract the zip — find <code class="text-info">followers_1.json</code> and <code class="text-info">following.json</code> inside the <code>followers_and_following</code> folder</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <label class="text-secondary small fw-semibold text-uppercase mb-2 d-block" style="letter-spacing:.05em;">
+          <i class="bi bi-people-fill me-1"></i> Followers
+        </label>
+        <div class="upload-zone" id="zone-followers">
+          <input type="file" id="file-followers" accept=".json" />
+          <span class="upload-icon">📥</span>
+          <div class="fw-semibold text-light" id="label-followers">Drop followers_1.json here</div>
+          <div class="text-secondary small mt-1">or click to browse</div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label class="text-secondary small fw-semibold text-uppercase mb-2 d-block" style="letter-spacing:.05em;">
+          <i class="bi bi-person-plus-fill me-1"></i> Following
+        </label>
+        <div class="upload-zone" id="zone-following">
+          <input type="file" id="file-following" accept=".json" />
+          <span class="upload-icon">📤</span>
+          <div class="fw-semibold text-light" id="label-following">Drop following.json here</div>
+          <div class="text-secondary small mt-1">or click to browse</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-grid mb-5">
+      <button class="btn btn-lg fw-bold rounded-3 py-3 btn-compare" id="btn-compare" disabled>
+        <i class="bi bi-search me-2"></i>Find Who Doesn't Follow Back
+      </button>
+    </div>
+
+    <!-- Results -->
+    <div id="results-section">
+
+      <!-- Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-4">
+          <div class="stat-card">
+            <div class="stat-number text-info" id="stat-followers">0</div>
+            <div class="stat-label">Followers</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="stat-card">
+            <div class="stat-number text-warning" id="stat-following">0</div>
+            <div class="stat-label">Following</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="stat-card">
+            <div class="stat-number ig-color" id="stat-notback">0</div>
+            <div class="stat-label">Not Following Back</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search + Table -->
+      <div class="d-flex align-items-center justify-content-between mb-3 gap-3 flex-wrap">
+        <h5 class="mb-0 fw-bold text-light">Not following you back</h5>
+        <div class="search-wrapper" style="min-width: 220px;">
+          <i class="bi bi-search"></i>
+          <input type="text" class="form-control search-box" id="search-input" placeholder="Search username…" />
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="table table-dark" id="results-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Username</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+        <div class="empty-state d-none" id="empty-state">
+          <i class="bi bi-emoji-smile"></i>
+          <div class="fw-semibold">Everyone follows you back!</div>
+          <div class="small mt-1">Or try a different search term</div>
+        </div>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-outline-secondary btn-sm rounded-3" id="btn-reset">
+          <i class="bi bi-arrow-counterclockwise me-1"></i> Start Over
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
