@@ -65,25 +65,29 @@ setupUploadZone('zone-following',  fileFollowing,  'label-following',  data => {
 // ── JSON parsing (recursive — works with any Instagram export version) ───────
 
 function collectEntries(node, results) {
-  if (!node) return;
+  if (!node || typeof node !== 'object') return;
 
   if (Array.isArray(node)) {
     node.forEach(item => collectEntries(item, results));
     return;
   }
 
-  if (typeof node !== 'object') return;
-
-  if (node.string_list_data) {
+  if (Array.isArray(node.string_list_data)) {
     node.string_list_data.forEach(item => {
-      if (item.value) {
+      const username = [
+        item.value,
+        node.title,
+        item.href?.split('/').filter(Boolean).pop()
+      ].find(v => typeof v === 'string' && v.trim())
+        ?.trim().toLowerCase();
+
+      if (username && /^[a-z0-9_.]+$/.test(username)) {
         results.push({
-          username: item.value.trim(),
-          href: item.href || ""
+          username,
+          href: `https://www.instagram.com/${username}/`
         });
       }
     });
-
     return;
   }
 
@@ -95,18 +99,15 @@ function collectEntries(node, results) {
 function extractUsernames(data) {
   const entries = [];
   collectEntries(data, entries);
-  return new Set(entries.map(e => e.username.toLowerCase()));
+  return new Set(entries.map(e => e.username));
 }
 
 function extractFollowingWithHrefs(data) {
-  if (!data.relationships_following) return [];
-
-  return data.relationships_following.map(item => {
-    return {
-      username: item.title.trim(),
-      href: item.string_list_data?.[0]?.href || ""
-    };
-  });
+  const entries = [];
+  collectEntries(data, entries);
+  return [...new Map(
+    entries.map(e => [e.username, e])
+  ).values()];
 }
 
 // ── Compare ──────────────────────────────────────────────────────────────────
